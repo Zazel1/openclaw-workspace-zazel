@@ -1,0 +1,52 @@
+# OpenClaw Backup Models Setup (2026-02-27)
+
+## Model Aliases Added (already done)
+agents.defaults.models now includes:
+- openai/gpt-4.1-mini: {}
+- google/gemini-2.0-flash: {}
+- cerebras/llama-3.3-70b: {}
+- groq/llama-3.3-70b-versatile: {}
+
+## Add API Keys (Manual JSON Edit)
+Edit `/home/agi/.openclaw/openclaw.json` → under `auth.profiles`:
+
+```json
+\"openai:default\": {
+  \"provider\": \"openai\",
+  \"mode\": \"api_key\",
+  \"api_key\": \"sk-proj-YOUR-KEY\"
+},
+\"google:default\": {
+  \"provider\": \"google\",
+  \"mode\": \"api_key\",
+  \"api_key\": \"AIza-YOUR-GEMINI-KEY\"
+},
+\"groq:default\": {
+  \"provider\": \"groq\",
+  \"mode\": \"api_key\",
+  \"api_key\": \"gsk-YOUR-GROQ-KEY\"
+},
+\"cerebras:default\": {
+  \"provider\": \"cerebras\",
+  \"mode\": \"api_key\",
+  \"api_key\": \"YOUR-CEREBRAS-KEY\"
+}
+```
+
+Save → `openclaw gateway restart`
+
+## CLI Alternative
+```
+openclaw configure --section auth.profiles.openai:default.api_key=sk-...
+# Repeat for others
+```
+
+## Test
+- `/model openai/gpt-4.1-mini`
+- `openclaw status`
+
+## Keys Sources
+- OpenAI: https://platform.openai.com/api-keys
+- Gemini: https://aistudio.google.com/app/apikey
+- Groq: https://console.groq.com/keys
+- Cerebras: https://console.cerebras.ai
